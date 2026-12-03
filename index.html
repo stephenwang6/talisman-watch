@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#161d29"><meta name="description" content="选择守夜人，迎战一轮轮厉鬼与鬼王。支持鼠标、键盘和触屏的无尽像素生存游戏。"><title>纸符守夜 · 无尽夜巡</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+<script defer src="locale.js"></script><script defer src="rules.js"></script><script defer src="engine.js"></script><script defer src="paint.js"></script><script defer src="app.js"></script></head>
+<body>
+<main id="language-intro" aria-labelledby="intro-title">
+ <div class="intro-card">
+  <div class="intro-scene" aria-hidden="true">
+   <img class="intro-lamp" data-intro-art="lantern" alt="">
+   <img class="intro-gate" data-intro-art="gate" alt="">
+   <img class="intro-lamp" data-intro-art="lantern" alt="">
+  </div>
+  <h1 id="intro-title"><span lang="zh-CN">纸符守夜</span><small lang="en">Talisman Watch</small></h1>
+  <p class="mode-name"><span lang="zh-CN">无尽夜巡</span><i aria-hidden="true"> / </i><span lang="en">ENDLESS NIGHT</span></p>
+  <fieldset id="intro-choices">
+   <legend><span lang="zh-CN">选择语言</span><span aria-hidden="true"> · </span><span lang="en">Choose a language</span></legend>
+   <div class="intro-buttons">
+    <button type="button" lang="zh-CN" data-start-language="zh">中文</button>
+    <button type="button" lang="en" data-start-language="en">English</button>
+   </div>
+  </fieldset>
+ </div>
+</main>
+<main id="hero-intro" hidden aria-labelledby="hero-heading">
+ <section class="hero-panel">
+  <h1 id="hero-heading" data-text="chooseHero">选择守夜人</h1>
+  <p class="hero-hint" data-text="heroHint"></p>
+  <div class="hero-grid">
+   <button class="hero-card jade" type="button" data-hero="ranger"><span class="hero-figure"><img data-hero-art="ranger" alt=""></span><strong data-text="ranger"></strong><span class="hero-role" data-text="rangerRole"></span></button>
+   <button class="hero-card cinnabar" type="button" data-hero="keeper"><span class="hero-figure"><img data-hero-art="keeper" alt=""></span><strong data-text="keeper"></strong><span class="hero-role" data-text="keeperRole"></span></button>
+  </div>
+  <button type="button" id="back-language" data-text="backLanguage"></button>
+  <p id="intro-status" role="status" hidden></p>
+ </section>
+</main>
+<main id="arena" hidden data-aria="arena" aria-label="纸符守夜游戏场地"><canvas id="field" data-aria="field" aria-label="游戏画面。鼠标点击地面移动，或用 WASD / 方向键；空格镇魂，P 暂停。"></canvas>
+<header class="hud"><section class="portrait-box panel"><div class="portrait"><img id="portrait" alt=""></div><div class="vitals"><div class="name"><strong data-text="title">纸符守夜</strong><b id="level">Lv.1</b></div><div class="health"><i id="hpbar"></i><span id="health">100 / 100</span></div><div class="xp" data-aria="xp" aria-label="升级进度"><i id="xpbar"></i></div></div></section>
+<section class="run"><div class="run-stats"><span class="metric" data-tooltip="elapsed"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v5l3 1M9 2h6"/></svg><b id="time">00:00</b></span><span class="divider"></span><span class="metric" data-tooltip="kills"><svg viewBox="0 0 24 24"><path d="m5 19 13-14 2-1-1 4L6 20m-3-6 7 7M3 21l3-3"/></svg><b id="kills">0</b></span></div><span class="objective" id="objective">第 1 更 · 鬼王将至 01:35</span></section>
+<nav><button type="button" class="round language" data-lang-toggle aria-label="Switch to English"><span lang="zh-CN">中文</span><i aria-hidden="true">/</i><span lang="en">EN</span></button><button id="audio" class="round" title="开启音效" aria-label="开启音效" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="soundwave" d="m17 9 5 6m0-6-5 6"/></svg></button><button id="pause" class="round" title="暂停（P）" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button></nav>
+<div id="bossbar" class="bossbar" hidden><strong>烬角鬼王</strong><div><i></i></div></div>
+</header>
+<div id="announcement" role="status"></div>
+<footer><div class="equipment" id="equipment" data-aria="equipment" aria-label="当前法器"></div><div id="hint"></div><button id="nova" data-aria="burstLabel" aria-label="释放镇魂，空格键"><img id="novaicon" alt=""><span><strong data-text="burst">镇魂</strong><small id="charge">已就绪</small></span><kbd data-text="space">空格</kbd></button></footer>
+<div id="shade" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title"></section></div>
+</main></body></html>
